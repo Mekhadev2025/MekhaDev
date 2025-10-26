@@ -60,6 +60,47 @@ const About: React.FC = () => {
     }
   ]
 
+  // Technology logo mapping with SVG/image URLs
+  const getTechLogo = (skill: string) => {
+    const logoMap: Record<string, { logo: string; bg: string; textColor: string }> = {
+      // Languages & Frameworks
+      "C++": { logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg", bg: "bg-blue-50 dark:bg-blue-900/20", textColor: "text-blue-700 dark:text-blue-300" },
+      "Java": { logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg", bg: "bg-orange-50 dark:bg-orange-900/20", textColor: "text-orange-700 dark:text-orange-300" },
+      "C#": { logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/csharp/csharp-original.svg", bg: "bg-purple-50 dark:bg-purple-900/20", textColor: "text-purple-700 dark:text-purple-300" },
+      "Go": { logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/go/go-original.svg", bg: "bg-cyan-50 dark:bg-cyan-900/20", textColor: "text-cyan-700 dark:text-cyan-300" },
+      ".NET": { logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/dot-net/dot-net-original.svg", bg: "bg-purple-50 dark:bg-purple-900/20", textColor: "text-purple-700 dark:text-purple-300" },
+      "Python": { logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg", bg: "bg-yellow-50 dark:bg-yellow-900/20", textColor: "text-yellow-700 dark:text-yellow-300" },
+      "C": { logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/c/c-original.svg", bg: "bg-gray-50 dark:bg-gray-900/20", textColor: "text-gray-700 dark:text-gray-300" },
+      "JavaScript": { logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg", bg: "bg-yellow-50 dark:bg-yellow-900/20", textColor: "text-yellow-700 dark:text-yellow-300" },
+      "HTML/CSS": { logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg", bg: "bg-orange-50 dark:bg-orange-900/20", textColor: "text-orange-700 dark:text-orange-300" },
+      "TypeScript": { logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg", bg: "bg-blue-50 dark:bg-blue-900/20", textColor: "text-blue-700 dark:text-blue-300" },
+      "React": { logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg", bg: "bg-cyan-50 dark:bg-cyan-900/20", textColor: "text-cyan-700 dark:text-cyan-300" },
+      "Node.js": { logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg", bg: "bg-green-50 dark:bg-green-900/20", textColor: "text-green-700 dark:text-green-300" },
+      "Express.js": { logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original.svg", bg: "bg-gray-50 dark:bg-gray-900/20", textColor: "text-gray-700 dark:text-gray-300" },
+      "AWS": { logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-original.svg", bg: "bg-orange-50 dark:bg-orange-900/20", textColor: "text-orange-700 dark:text-orange-300" },
+      "MongoDB": { logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg", bg: "bg-green-50 dark:bg-green-900/20", textColor: "text-green-700 dark:text-green-300" },
+      "MySQL": { logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg", bg: "bg-blue-50 dark:bg-blue-900/20", textColor: "text-blue-700 dark:text-blue-300" },
+      "PostgreSQL": { logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg", bg: "bg-blue-50 dark:bg-blue-900/20", textColor: "text-blue-700 dark:text-blue-300" },
+      
+      // Tools
+      "Kafka": { logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apachekafka/apachekafka-original.svg", bg: "bg-gray-50 dark:bg-gray-900/20", textColor: "text-gray-700 dark:text-gray-300" },
+      "Git": { logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg", bg: "bg-orange-50 dark:bg-orange-900/20", textColor: "text-orange-700 dark:text-orange-300" },
+      "Docker": { logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg", bg: "bg-blue-50 dark:bg-blue-900/20", textColor: "text-blue-700 dark:text-blue-300" },
+      "GitHub": { logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg", bg: "bg-gray-50 dark:bg-gray-900/20", textColor: "text-gray-700 dark:text-gray-300" },
+      "Figma": { logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg", bg: "bg-purple-50 dark:bg-purple-900/20", textColor: "text-purple-700 dark:text-purple-300" },
+      "Canva": { logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/canva/canva-original.svg", bg: "bg-blue-50 dark:bg-blue-900/20", textColor: "text-blue-700 dark:text-blue-300" },
+      
+      // Libraries (using generic icons for some)
+      "Pandas": { logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pandas/pandas-original.svg", bg: "bg-blue-50 dark:bg-blue-900/20", textColor: "text-blue-700 dark:text-blue-300" },
+      "NumPy": { logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/numpy/numpy-original.svg", bg: "bg-blue-50 dark:bg-blue-900/20", textColor: "text-blue-700 dark:text-blue-300" },
+      
+      // Default fallback
+      "default": { logo: "", bg: "bg-gray-50 dark:bg-gray-900/20", textColor: "text-gray-700 dark:text-gray-300" }
+    }
+    
+    return logoMap[skill] || logoMap["default"]
+  }
+
   const highlights = [
     {
       icon: Target,
@@ -238,56 +279,126 @@ const About: React.FC = () => {
 
           {/* Skills Section */}
           <motion.div variants={itemVariants}>
-            <div className="text-center mb-12">
+            <div className="text-center mb-16">
+              <motion.div
+                className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-purple-500/10 to-pink-500/10 rounded-full mb-6 glass-effect"
+                whileHover={{ scale: 1.05 }}
+              >
+                <Code2 className="text-purple-500" size={20} />
+                <span className="text-sm font-medium text-gray-600 dark:text-gray-300">Technical Arsenal</span>
+              </motion.div>
               <h3 className="heading-md text-gray-900 dark:text-gray-100 mb-4">
-                Technical Expertise & Skills
+                Technical <span className="text-gradient">Skills</span>
               </h3>
-              <p className="text-lg text-gray-600 dark:text-gray-300">
-                A comprehensive toolkit for building exceptional products
+              <p className="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+                Technologies I work with to build amazing products
               </p>
             </div>
             
-            <div className="grid md:grid-cols-2 xl:grid-cols-4 gap-8">
+            <div className="space-y-12">
               {skillCategories.map((category, categoryIndex) => (
                 <motion.div
                   key={category.title}
-                  className="glass-effect p-6 rounded-2xl group card-hover"
                   initial={{ opacity: 0, y: 30 }}
                   animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
-                  transition={{ delay: categoryIndex * 0.2 }}
-                  whileHover={{ y: -5 }}
+                  transition={{ delay: categoryIndex * 0.1, duration: 0.6 }}
                 >
-                  <div className="flex items-center gap-3 mb-6">
-                    <div className={`p-3 rounded-xl bg-gradient-to-r ${category.color} group-hover:scale-110 transition-transform duration-300`}>
+                  {/* Category Header */}
+                  <div className="flex items-center gap-4 mb-6">
+                    <div className={`p-3 rounded-xl bg-gradient-to-r ${category.color} shadow-lg`}>
                       <category.icon size={24} className="text-white" />
                     </div>
-                    <h4 className="font-semibold text-gray-800 dark:text-gray-200">
-                      {category.title}
-                    </h4>
+                    <div>
+                      <h4 className="text-xl font-bold text-gray-800 dark:text-gray-200">
+                        {category.title}
+                      </h4>
+                      <p className="text-sm text-gray-600 dark:text-gray-400">
+                        {category.skills.length} technologies
+                      </p>
+                    </div>
                   </div>
                   
-                  <div className="space-y-3">
-                    {category.skills.slice(0, 6).map((skill, skillIndex) => (
-                      <motion.div
-                        key={skill}
-                        className="px-3 py-2 text-sm bg-gradient-to-r from-gray-100/50 to-gray-200/50 dark:from-gray-700/50 dark:to-gray-600/50 rounded-lg text-gray-700 dark:text-gray-300 font-medium"
-                        initial={{ opacity: 0, scale: 0.8 }}
-                        animate={inView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.8 }}
-                        transition={{ delay: (categoryIndex * 0.2) + (skillIndex * 0.1) }}
-                        whileHover={{ scale: 1.05, backgroundColor: "rgba(102, 126, 234, 0.1)" }}
-                      >
-                        {skill}
-                      </motion.div>
-                    ))}
-                    {category.skills.length > 6 && (
-                      <div className="text-xs text-gray-500 dark:text-gray-400 font-medium">
-                        +{category.skills.length - 6} more
-                      </div>
-                    )}
+                  {/* Skills Badges */}
+                  <div className="flex flex-wrap gap-[10px]">
+                    {category.skills.map((skill, skillIndex) => {
+                      const techInfo = getTechLogo(skill)
+                      return (
+                        <motion.div
+                          key={skill}
+                          className="group inline-flex items-center gap-[5px] p-[5px] bg-white dark:bg-gray-800/80 border border-violet-300 dark:border-violet-500 rounded-[10px] hover:border-violet-500 dark:hover:border-violet-400 hover:bg-violet-50 dark:hover:bg-violet-900/20 transition-all duration-300 hover:shadow-md hover:-translate-y-0.5 min-w-fit backdrop-blur-sm"
+                          initial={{ opacity: 0, scale: 0.8 }}
+                          animate={inView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.8 }}
+                          transition={{ delay: (categoryIndex * 0.1) + (skillIndex * 0.03) }}
+                          whileHover={{ scale: 1.03 }}
+                        >
+                          {/* Technology Logo */}
+                          {techInfo.logo ? (
+                            <img 
+                              src={techInfo.logo} 
+                              alt={`${skill} logo`}
+                              className="w-[15px] h-[15px] object-contain flex-shrink-0 group-hover:scale-110 transition-transform duration-300"
+                              onError={(e) => {
+                                // Fallback to text if image fails to load
+                                const target = e.target as HTMLImageElement;
+                                target.style.display = 'none';
+                                target.nextElementSibling?.classList.remove('hidden');
+                              }}
+                            />
+                          ) : null}
+                          
+                          {/* Fallback text icon */}
+                          <div className={`w-[15px] h-[15px] rounded-md flex items-center justify-center bg-gradient-to-r ${category.color} text-white text-[9px] font-bold flex-shrink-0 group-hover:scale-110 transition-transform duration-300 ${techInfo.logo ? 'hidden' : ''}`}>
+                            {skill.charAt(0)}
+                          </div>
+                          
+                          {/* Skill Name */}
+                          <span className="text-xs font-medium text-gray-700 dark:text-gray-300 group-hover:text-violet-600 dark:group-hover:text-violet-400 transition-colors duration-300 whitespace-nowrap leading-tight">
+                            {skill}
+                          </span>
+                        </motion.div>
+                      )
+                    })}
                   </div>
                 </motion.div>
               ))}
             </div>
+            
+            {/* Skills Summary */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+              transition={{ delay: 0.6, duration: 0.6 }}
+              className="mt-16 text-center"
+            >
+              <div className="inline-flex items-center gap-6 px-8 py-4 glass-effect rounded-2xl">
+                <div className="text-center">
+                  <div className="text-2xl font-bold text-gradient mb-1">
+                    {skills["Languages & Frameworks"].length + skills["Tools"].length + skills["Libraries"].length}+
+                  </div>
+                  <div className="text-xs text-gray-600 dark:text-gray-400">
+                    Technical Skills
+                  </div>
+                </div>
+                <div className="w-px h-8 bg-gray-300 dark:bg-gray-600"></div>
+                <div className="text-center">
+                  <div className="text-2xl font-bold text-gradient mb-1">
+                    {skills["Soft Skills"].length}
+                  </div>
+                  <div className="text-xs text-gray-600 dark:text-gray-400">
+                    Leadership Skills
+                  </div>
+                </div>
+                <div className="w-px h-8 bg-gray-300 dark:bg-gray-600"></div>
+                <div className="text-center">
+                  <div className="text-2xl font-bold text-gradient mb-1">
+                    4+
+                  </div>
+                  <div className="text-xs text-gray-600 dark:text-gray-400">
+                    Years Experience
+                  </div>
+                </div>
+              </div>
+            </motion.div>
           </motion.div>
         </motion.div>
       </div>
