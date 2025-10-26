@@ -325,18 +325,30 @@ const About: React.FC = () => {
                       return (
                         <motion.div
                           key={skill}
-                          className="group inline-flex items-center gap-[5px] p-[5px] bg-white dark:bg-gray-800/80 border border-violet-300 dark:border-violet-500 rounded-[10px] hover:border-violet-500 dark:hover:border-violet-400 hover:bg-violet-50 dark:hover:bg-violet-900/20 transition-all duration-300 hover:shadow-md hover:-translate-y-0.5 min-w-fit backdrop-blur-sm"
+                          className="group inline-flex items-center gap-[5px] p-[5px] bg-white dark:bg-gray-800/80 border-2 border-violet-400 dark:border-violet-500 rounded-[10px] cursor-pointer min-w-fit backdrop-blur-sm"
                           initial={{ opacity: 0, scale: 0.8 }}
                           animate={inView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.8 }}
                           transition={{ delay: (categoryIndex * 0.1) + (skillIndex * 0.03) }}
-                          whileHover={{ scale: 1.03 }}
+                          whileHover={{ 
+                            scale: 1.05,
+                            y: -2,
+                            backgroundColor: '#8b5cf6',
+                            borderColor: '#8b5cf6',
+                            boxShadow: '0 4px 12px rgba(139, 92, 246, 0.3)',
+                            transition: { duration: 0.2 }
+                          }}
                         >
                           {/* Technology Logo */}
                           {techInfo.logo ? (
-                            <img 
+                            <motion.img 
                               src={techInfo.logo} 
                               alt={`${skill} logo`}
-                              className="w-[15px] h-[15px] object-contain flex-shrink-0 group-hover:scale-110 transition-transform duration-300"
+                              className="w-[15px] h-[15px] object-contain flex-shrink-0"
+                              whileHover={{ 
+                                scale: 1.1,
+                                filter: 'brightness(0) invert(1)',
+                                transition: { duration: 0.2 }
+                              }}
                               onError={(e) => {
                                 // Fallback to text if image fails to load
                                 const target = e.target as HTMLImageElement;
@@ -347,14 +359,28 @@ const About: React.FC = () => {
                           ) : null}
                           
                           {/* Fallback text icon */}
-                          <div className={`w-[15px] h-[15px] rounded-md flex items-center justify-center bg-gradient-to-r ${category.color} text-white text-[9px] font-bold flex-shrink-0 group-hover:scale-110 transition-transform duration-300 ${techInfo.logo ? 'hidden' : ''}`}>
+                          <motion.div 
+                            className={`w-[15px] h-[15px] rounded-md flex items-center justify-center bg-gradient-to-r ${category.color} text-white text-[9px] font-bold flex-shrink-0 ${techInfo.logo ? 'hidden' : ''}`}
+                            whileHover={{ 
+                              scale: 1.1,
+                              backgroundColor: '#ffffff',
+                              color: '#8b5cf6',
+                              transition: { duration: 0.2 }
+                            }}
+                          >
                             {skill.charAt(0)}
-                          </div>
+                          </motion.div>
                           
                           {/* Skill Name */}
-                          <span className="text-xs font-medium text-gray-700 dark:text-gray-300 group-hover:text-violet-600 dark:group-hover:text-violet-400 transition-colors duration-300 whitespace-nowrap leading-tight">
+                          <motion.span 
+                            className="text-xs font-medium text-gray-700 dark:text-gray-300 whitespace-nowrap leading-tight"
+                            whileHover={{ 
+                              color: '#ffffff',
+                              transition: { duration: 0.2 }
+                            }}
+                          >
                             {skill}
-                          </span>
+                          </motion.span>
                         </motion.div>
                       )
                     })}
